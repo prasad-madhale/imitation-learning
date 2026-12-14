@@ -1,0 +1,6 @@
+torch>=2.2
+gymnasium>=1.0
+numpy>=1.26
+stable-baselines3>=2.3
+sb3-contrib>=2.3
+tensorboard>=2.15

@@ -34,15 +34,26 @@ This project uses policy gradient methods such as PPO or TRPO along with Generat
 **Note** - We can use any algorithm to obtain expert policy for GAIL agent training. Also, we can use other policy gradient methods like TRPO in place of PPO in the GAIL algorithm to obtain our imitating agent. However, the performance may vary depending on the algorithm choosen.
 
 ## Dependencies:
-1. Tensorflow (faster if you have GPU support enabled)
-2. OpenAI gym
+Python 3.10+ with:
+1. PyTorch
+2. Gymnasium (the maintained successor of OpenAI gym)
 3. numpy
+4. stable-baselines3 and sb3-contrib (only for the baseline comparison)
+5. tensorboard (for the plots)
+
+```bash
+pip install -r requirements.txt
+```
+
+The notebook was originally written for TensorFlow 1.x, gym and stable-baselines. It has been ported to PyTorch and Gymnasium with the same algorithm and hyperparameters. The environment is still `CartPole-v0` (200-step episodes, solved at an average of 195), so the results below stay comparable.
 
 ## Instructions to run:
 1. Run Jupyter notebook or Jupyter lab
-2. Open [GAIL.ipynb](https://github.com/prasadchelsea33/imitation-learning/blob/master/GAIL.ipynb) file
+2. Open [GAIL.ipynb](./GAIL.ipynb) file
 3. Follow the instructions in the notebook to run the project
 4. Follow the instructions in the notebook to generate and observe the plots on *Tensorboard*
+
+The expert policy is saved to `trained_model/ppo.pt` and the GAIL policy to `trained_model/gail.pt`. Sampling expert trajectories appends to the CSV files in `trajectories/`, so clear them first if you want a fresh set.
 
 ## Results on CartPole-v0 environment:
 
