@@ -34,30 +34,26 @@ This project uses policy gradient methods such as PPO or TRPO along with Generat
 **Note** - We can use any algorithm to obtain expert policy for GAIL agent training. Also, we can use other policy gradient methods like TRPO in place of PPO in the GAIL algorithm to obtain our imitating agent. However, the performance may vary depending on the algorithm choosen.
 
 ## Dependencies:
-The original notebook (`GAIL.ipynb`) targets TensorFlow 1.x, gym < 0.26 and stable_baselines, which no longer install on current Python. It is kept for reference.
-
-The `gail/` package is a PyTorch + Gymnasium port of the notebook that runs today (Python 3.10+). See [PORTING.md](./PORTING.md) for what changed and which original quirks are kept on purpose.
+Python 3.10+ with:
+1. PyTorch
+2. Gymnasium (the maintained successor of OpenAI gym)
+3. numpy
+4. stable-baselines3 and sb3-contrib (only for the baseline comparison)
+5. tensorboard (for the plots)
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Instructions to run (ported version):
-```bash
-python -m gail.train_expert                      # 1. train the PPO expert -> trained_model/ppo.pt
-python -m gail.sample_expert                     # 2. write expert trajectories -> trajectories/*.csv (appends!)
-python -m gail.test_policy                       # 3. test the expert (add --render to watch it)
-python -m gail.train_gail --model trained_model/gail.pt   # 4. GAIL on trajectories/*.csv
-python -m gail.baselines --algo ppo              # 5. SB3 PPO baseline (or --algo trpo)
-tensorboard --logdir log/                        # 6. plots
-```
-Every script takes `--help`; pass `--seed N` for reproducible runs. The environment is `CartPole-v0` (200-step cap) so results compare with the original plots.
+The notebook was originally written for TensorFlow 1.x, gym and stable-baselines. It has been ported to PyTorch and Gymnasium with the same algorithm and hyperparameters. The environment is still `CartPole-v0` (200-step episodes, solved at an average of 195), so the results below stay comparable.
 
-## Instructions to run (original notebook):
-1. Run Jupyter notebook or Jupyter lab with a TF1 / gym 0.x environment
+## Instructions to run:
+1. Run Jupyter notebook or Jupyter lab
 2. Open [GAIL.ipynb](./GAIL.ipynb) file
 3. Follow the instructions in the notebook to run the project
 4. Follow the instructions in the notebook to generate and observe the plots on *Tensorboard*
+
+The expert policy is saved to `trained_model/ppo.pt` and the GAIL policy to `trained_model/gail.pt`. Sampling expert trajectories appends to the CSV files in `trajectories/`, so clear them first if you want a fresh set.
 
 ## Results on CartPole-v0 environment:
 
