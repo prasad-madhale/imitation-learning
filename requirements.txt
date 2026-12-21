@@ -4,3 +4,6 @@ numpy>=1.26
 stable-baselines3>=2.3
 sb3-contrib>=2.3
 tensorboard>=2.15
+mujoco>=3.2.3,<3.3
+minari[hdf5,hf]>=0.5.2
+imageio>=2.30
